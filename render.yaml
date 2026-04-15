@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: siraj-api
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn django_project.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: siraj-db
+          property: connectionString
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+
+databases:
+  - name: siraj-db
+    region: frankfurt
+    plan: free
